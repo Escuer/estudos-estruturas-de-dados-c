@@ -1,0 +1,99 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+ 
+ 
+ typedef struct {
+ 	int valor;
+ 	int naipe;
+ }Carta; 
+ typedef struct{
+ 
+  Carta VetorCartas[52];
+  int topo;
+  } Pilha; 
+  void empilhar(Pilha *p, Carta novaCarta) {
+  if (p->topo == 51){
+  	printf("ERRO: topo esta cheio \n");
+  	
+  }else{
+  	p->topo = p->topo + 1;
+  	p->VetorCartas[p->topo] = novaCarta;
+  	
+  }
+  }
+  void desempilhar(Pilha *p) {
+    if (p->topo == -1) {
+        printf("ERRO: o monte esta vazio!! \n");
+    } else {
+        Carta cartaComprada = p->VetorCartas[p->topo];
+        printf("Carta comprada: Valor %d do naipe %d \n", cartaComprada.valor, cartaComprada.naipe);
+        p->topo = p->topo - 1;
+    }
+}
+void sortearCartas(Pilha *p) {
+    Carta baralhotemp[52];
+    int i;
+
+    
+    for (i = 0; i < 52; i++) {
+        baralhotemp[i].naipe = i / 13;
+        baralhotemp[i].valor = (i % 13) + 1;
+    }
+
+    
+    for (i = 0; i < 52; i++) {
+        int posicaoSorteada = rand() % 52;
+        Carta copoVazio = baralhotemp[i];
+        baralhotemp[i] = baralhotemp[posicaoSorteada];
+        baralhotemp[posicaoSorteada] = copoVazio;
+    }
+
+    
+    for (i = 0; i < 52; i++) {
+        empilhar(p, baralhotemp[i]);
+    }
+}
+
+void inicializarPilha(Pilha *p){
+	p->topo = -1;
+}
+void exibirMonte(Pilha *p){
+	if (p->topo == -1){
+		printf("o monte esta vazio!	\n");
+		
+	}else {
+		printf("-- Cartas restantes no monte --\n ");
+		int i;
+		for (i =p->topo; i >= 0; i--){
+			printf("Posicao [%d] -> Valor: %d | Naipe: %d\n", i, p->VetorCartas[i].valor, p->VetorCartas[i].naipe);
+		}
+		printf("----------------------\n");
+	}
+}
+
+
+int main() {
+    srand(time(NULL)); 
+    
+    Pilha meuMonte;
+    inicializarPilha(&meuMonte);
+    
+    
+    sortearCartas(&meuMonte);
+    printf("--- MONTE PREPARADO COM 52 CARTAS ---\n");
+    
+    
+    printf("\nComprando a primeira carta...\n");
+    desempilhar(&meuMonte);
+    
+    printf("\nComprando a segunda carta...\n");
+    desempilhar(&meuMonte);
+    
+    
+    exibirMonte(&meuMonte);
+    
+    return 0;
+}
+ 
